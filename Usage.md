@@ -47,3 +47,30 @@ The instance instantiated through this structure allows you to stream data of an
   }
   ```
 
+## Modifiers
+
+* Concatenating string on the existing `StringStream` instance using `StringStreamConcat`.
+
+  ```C
+  #include <stdio.h>
+  #include <cjson/data/sstream/sstream.h>
+
+  int main(void) {
+    StringStream sstream = StringStreamStrAlloc("foo");
+    // Concatenating "bar", "fuzz", 101.
+    StringStreamConcat(&sstream, " %s %s %d", "bar", "fuzz", 101);
+    // Prints "foo bar fuzz 101".
+    printf("%s", sstream.data);
+    return 0;
+  }
+  ```
+
+## Iterators
+
+* `const char* StringStreamBegin(const StringStream* const sstream)` - Returns a `const char*` to the beginning of the `data` instance of the `StringStream` instance.
+
+* `const char *StringStreamEnd(const StringStream *sstream)` - Returns a iterator to the end of the `data` instance of the `StringStream` instance.
+
+## Macros
+
+* `_GET_STRING_STREAM_AVAILABLE_SPACE(sstream)` - Calculates the number of memory blocks available in the data instance of the `StringStream` instance. The terminating `\0` byte is not counted in available blocks.
