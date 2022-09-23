@@ -67,10 +67,22 @@ The instance instantiated through this structure allows you to stream data of an
 
 ## Iterators
 
-* `const char* StringStreamBegin(const StringStream* const sstream)` - Returns a `const char*` to the beginning of the `data` instance of the `StringStream` instance.
+```C
+const char* StringStreamBegin(const StringStream* const sstream)
+```
 
-* `const char *StringStreamEnd(const StringStream *sstream)` - Returns a iterator to the end of the `data` instance of the `StringStream` instance.
+> Returns a `const char*` to the beginning of the `data` instance of the `StringStream` instance.
+
+```C
+const char *StringStreamEnd(const StringStream *sstream)
+```
+
+> Returns a iterator to the end of the `data` instance of the `StringStream` instance.
 
 ## Macros
 
-* `_GET_STRING_STREAM_AVAILABLE_SPACE(sstream)` - Calculates the number of memory blocks available in the data instance of the `StringStream` instance. The terminating `\0` byte is not counted in available blocks.
+```C
+_GET_STRING_STREAM_AVAILABLE_SPACE(sstream)
+```
+
+> Calculates the number of memory blocks available in the data instance of the `StringStream` instance. The terminating `\0` byte is not counted in available blocks.
