@@ -14,7 +14,7 @@ The instance instantiated through this structure allows you to stream data of an
     // Returns a (null) terminated string that is allocated dynamically.
     StringStream sstream = StringStreamAlloc();
     // Print a (null) terminated string.
-    printf("%s", sstream.data);
+    PrintSstream(sstream, FALSE);
     return 0;
   }
   ```
@@ -28,7 +28,7 @@ The instance instantiated through this structure allows you to stream data of an
   int main(void) {
     StringStream sstream = StringStreamStrAlloc("foo");
     // Print "foo".
-    printf("%s", sstream.data);
+    PrintSstream(sstream, FALSE);
     return 0;
   }
   ```
@@ -42,7 +42,7 @@ The instance instantiated through this structure allows you to stream data of an
   int main(void) {
     StringStream sstream = StringStreamStrNAlloc("foobar", 3);
     // Print "foo".
-    printf("%s", sstream.data);
+    PrintSstream(sstream, FALSE);
     return 0;
   }
   ```
@@ -60,7 +60,7 @@ The instance instantiated through this structure allows you to stream data of an
     // Concatenating "bar", "fuzz", 101.
     StringStreamConcat(&sstream, " %s %s %d", "bar", "fuzz", 101);
     // Prints "foo bar fuzz 101".
-    printf("%s", sstream.data);
+    PrintSstream(sstream, FALSE);
     return 0;
   }
   ```
@@ -74,7 +74,7 @@ const char* StringStreamBegin(const StringStream* const sstream)
 > Returns a `const char*` to the beginning of the `data` instance of the `StringStream` instance.
 
 ```C
-const char *StringStreamEnd(const StringStream *sstream)
+const char* StringStreamEnd(const StringStream *sstream)
 ```
 
 > Returns a iterator to the end of the `data` instance of the `StringStream` instance.
